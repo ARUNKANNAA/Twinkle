@@ -381,6 +381,7 @@ function initManualNavigationAndSearch() {
   const manualSearchInput = document.getElementById('manualSearchInput');
   const manualSearchCount = document.getElementById('manualSearchCount');
   const manualDrawerBtn = document.getElementById('manualDrawerBtn');
+  const manualDrawerClose = document.getElementById('manualDrawerClose');
   const manualSidebar = document.getElementById('manualSidebar');
 
   // Mobile sidebar toggle
@@ -388,6 +389,13 @@ function initManualNavigationAndSearch() {
     manualDrawerBtn.addEventListener('click', () => {
       const open = manualSidebar.classList.toggle('open');
       manualDrawerBtn.setAttribute('aria-expanded', open);
+    });
+  }
+
+  if (manualDrawerClose && manualSidebar) {
+    manualDrawerClose.addEventListener('click', () => {
+      manualSidebar.classList.remove('open');
+      if (manualDrawerBtn) manualDrawerBtn.setAttribute('aria-expanded', 'false');
     });
   }
 
